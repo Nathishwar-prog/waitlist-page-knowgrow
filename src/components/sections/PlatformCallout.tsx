@@ -8,9 +8,12 @@ import { GlowCard } from '@/components/ui/GlowCard';
  * Clones the "Everything You Need to Learn — In One Place" section with high fidelity.
  * Features a glassmorphism card with a glowing border effect, following the "Dark Future" aesthetic.
  */
-  export default function PlatformCallout() {
+export default function PlatformCallout() {
   const scrollToWaitlist = () => {
-    document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
+    const element = document.getElementById('waitlist');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -74,6 +77,7 @@ import { GlowCard } from '@/components/ui/GlowCard';
 
               {/* CTA Button */}
               <button 
+                type="button"
                 onClick={scrollToWaitlist}
                 className="relative z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white text-black hover:bg-white/90 px-8 py-6 font-semibold shrink-0 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] group/btn text-lg"
                 style={{

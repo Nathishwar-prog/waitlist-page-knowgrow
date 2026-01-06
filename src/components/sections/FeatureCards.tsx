@@ -5,16 +5,6 @@ import { Sparkles, Zap, Brain, Rocket, ChevronRight } from 'lucide-react';
 import { GlowCard as CustomGlowCard } from '@/components/ui/GlowCard';
 import { Magnetic } from '@/components/ui/Magnetic';
 
-/**
- * FeatureCards Component
- * 
- * Clones the grid of four "Glow Card" components from KnowGrow AI Academy.
- * Features:
- * - 4-column grid layout (becomes 1 or 2 on smaller screens)
- * - Interactive glow spotlight effect using the GlowCard UI component
- * - Specific AI icons with brand-aligned accent colors
- */
-
 const features = [
   {
     title: 'AI-Powered Course Creation',
@@ -110,42 +100,46 @@ const FeatureCard = ({
   );
 };
 
-  export default function FeatureCards() {
-    const scrollToWaitlist = () => {
-      document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
-    };
+export default function FeatureCards() {
+  const scrollToWaitlist = () => {
+    const element = document.getElementById('waitlist');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
-    return (
-      <section className="relative z-10 w-full mb-32">
-        {/* Features Grid */}
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <FeatureCard 
-                key={index}
-                title={feature.title}
-                subtitle={feature.subtitle}
-                description={feature.description}
-                icon={feature.icon}
-                iconColor={feature.iconColor}
-                glowColor={feature.glowColor}
-              />
-            ))}
-          </div>
-
-          {/* Bottom CTA for Feature Section */}
-          <div className="mt-16 flex justify-center">
-            <Magnetic>
-              <button 
-                onClick={scrollToWaitlist}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all duration-300 group font-medium"
-              >
-                Join the waitlist
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Magnetic>
-          </div>
+  return (
+    <section className="relative z-10 w-full mb-32">
+      {/* Features Grid */}
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature, index) => (
+            <FeatureCard 
+              key={index}
+              title={feature.title}
+              subtitle={feature.subtitle}
+              description={feature.description}
+              icon={feature.icon}
+              iconColor={feature.iconColor}
+              glowColor={feature.glowColor}
+            />
+          ))}
         </div>
-      </section>
-    );
-  }
+
+        {/* Bottom CTA for Feature Section */}
+        <div className="mt-16 flex justify-center">
+          <Magnetic>
+            <button 
+              type="button"
+              onClick={scrollToWaitlist}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all duration-300 group font-medium"
+            >
+              Join the waitlist
+              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </Magnetic>
+        </div>
+      </div>
+    </section>
+  );
+}

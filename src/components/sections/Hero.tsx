@@ -29,12 +29,15 @@ const Hero = () => {
     },
   };
 
-    const scrollToWaitlist = () => {
-      document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
-    };
+  const scrollToWaitlist = () => {
+    const element = document.getElementById('waitlist');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
-    return (
-      <section className="relative w-full overflow-hidden bg-black text-white pt-24 pb-40 lg:pt-32 lg:pb-52">
+  return (
+    <section className="relative w-full overflow-hidden bg-black text-white pt-24 pb-40 lg:pt-32 lg:pb-52">
       <NeuralBackground />
       
       {/* Background Decorations */}
@@ -90,12 +93,16 @@ const Hero = () => {
               variants={itemVariants}
               className="flex justify-center lg:justify-start"
             >
-                <Magnetic>
-                  <button onClick={scrollToWaitlist} className="btn-primary group">
-                    Join the waitlist
-                    <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                </Magnetic>
+              <Magnetic>
+                <button 
+                  type="button"
+                  onClick={scrollToWaitlist} 
+                  className="btn-primary group px-8 py-6 rounded-full bg-white text-black font-semibold text-lg flex items-center gap-2 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] hover:-translate-y-1"
+                >
+                  Join the waitlist
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </Magnetic>
             </motion.div>
           </motion.div>
 
@@ -129,11 +136,7 @@ const Hero = () => {
             {/* Realistic AI Orb */}
             <div className="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center">
               <div className="absolute inset-0 z-10">
-                <VoicePoweredOrb 
-                  enableVoiceControl={false} 
-                  hue={210} 
-                  className="w-full h-full"
-                />
+                <VoicePoweredOrb />
               </div>
               
               {/* Outer Glow */}
@@ -147,8 +150,8 @@ const Hero = () => {
                   className="bg-black/40 p-4 rounded-2xl border border-white/10 backdrop-blur-md min-w-[180px]"
                 >
                   <div className="flex items-center gap-3 relative z-10">
-                      <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                      <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Ready</span>
+                    <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                    <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Ready</span>
                   </div>
                 </GlowCard>
               </div>
@@ -159,37 +162,6 @@ const Hero = () => {
           </motion.div>
         </div>
       </div>
-
-      <style jsx global>{`
-        .text-glow {
-          text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
-        }
-        .btn-primary {
-          background-color: #ffffff;
-          color: #000000;
-          border-radius: 9999px;
-          padding: 1.5rem 2rem;
-          font-weight: 600;
-          font-size: 1.125rem;
-          box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-          transition: all 0.3s ease;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          line-height: 1;
-        }
-        .btn-primary:hover {
-          box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
-          transform: translateY(-2px);
-        }
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 0.4; transform: scale(1); }
-          50% { opacity: 0.8; transform: scale(1.1); }
-        }
-        .animate-pulse-slow {
-          animation: pulse-slow 4s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   );
 };
