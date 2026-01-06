@@ -1,6 +1,8 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { GlowCard } from '@/components/ui/GlowCard';
+import { VoicePoweredOrb } from '@/components/ui/VoicePoweredOrb';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
   return (
@@ -63,36 +65,54 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Visual Placeholder */}
+          {/* Right Column: Interactive Visual */}
           <div className="relative h-[400px] md:h-[600px] w-full flex items-center justify-center animate-in fade-in zoom-in duration-1000">
-            {/* Pulsing AI Orb / Robot Placeholder Visual */}
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full flex items-center justify-center">
-              {/* Main Glowing Orb */}
-              <div 
-                className="absolute inset-0 rounded-full border border-white/10 backdrop-blur-xl bg-gradient-to-br from-white/5 to-transparent shadow-[0_0_100px_rgba(59,130,246,0.3)]"
-              />
-              {/* Inner Pulsing Core */}
-              <div 
-                className="w-1/2 h-1/2 rounded-full bg-gradient-to-tr from-blue-500/40 via-purple-500/20 to-transparent animate-pulse-slow blur-xl"
-              />
-              {/* Geometric Floating Rings */}
-              <div className="absolute inset-0 border-[0.5px] border-white/20 rounded-full transform rotate-45 scale-110" />
-              <div className="absolute inset-0 border-[0.5px] border-white/10 rounded-full transform -rotate-12 scale-125" />
-              
-                {/* AI Interaction Representation */}
-                <div className="relative z-10">
-                  <GlowCard 
-                    glowColor="blue"
-                    customSize={true}
-                    className="bg-black/40 p-6 rounded-2xl border border-white/10 backdrop-blur-md min-w-[200px]"
-                  >
-                    <div className="flex items-center gap-3 relative z-10">
-                        <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                        <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Neutral</span>
-                    </div>
-                  </GlowCard>
-                </div>
+            {/* Wave Animation Background */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+              {[...Array(6)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-full h-px bg-gradient-to-r from-transparent via-blue-400/20 to-transparent"
+                  animate={{
+                    scaleX: [0.8, 1.2, 0.8],
+                    opacity: [0.1, 0.3, 0.1],
+                    y: (i - 3) * 40,
+                  }}
+                  transition={{
+                    duration: 4 + i * 0.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+            </div>
 
+            {/* Realistic AI Orb */}
+            <div className="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center">
+              <div className="absolute inset-0 z-10">
+                <VoicePoweredOrb 
+                  enableVoiceControl={false} 
+                  hue={210} 
+                  className="w-full h-full"
+                />
+              </div>
+              
+              {/* Outer Glow */}
+              <div className="absolute inset-0 bg-blue-500/10 blur-[80px] rounded-full -z-10 animate-pulse-slow" />
+              
+              {/* AI Interaction Representation */}
+              <div className="absolute -bottom-4 z-20">
+                <GlowCard 
+                  glowColor="blue"
+                  customSize={true}
+                  className="bg-black/40 p-4 rounded-2xl border border-white/10 backdrop-blur-md min-w-[180px]"
+                >
+                  <div className="flex items-center gap-3 relative z-10">
+                      <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                      <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Ready</span>
+                  </div>
+                </GlowCard>
+              </div>
             </div>
 
             {/* Bottom Glow for the asset */}
@@ -125,7 +145,7 @@ const Hero = () => {
         }
         @keyframes pulse-slow {
           0%, 100% { opacity: 0.4; transform: scale(1); }
-          50% { opacity: 0.8; transform: scale(1.15); }
+          50% { opacity: 0.8; transform: scale(1.1); }
         }
         .animate-pulse-slow {
           animation: pulse-slow 4s ease-in-out infinite;
