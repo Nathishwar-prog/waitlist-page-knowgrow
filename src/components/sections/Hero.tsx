@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
+import { GlowCard } from '@/components/ui/GlowCard';
 
 const Hero = () => {
   return (
@@ -78,13 +79,20 @@ const Hero = () => {
               <div className="absolute inset-0 border-[0.5px] border-white/20 rounded-full transform rotate-45 scale-110" />
               <div className="absolute inset-0 border-[0.5px] border-white/10 rounded-full transform -rotate-12 scale-125" />
               
-              {/* AI Interaction Representation */}
-              <div className="z-10 bg-black/40 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
-                 <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                    <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Neutral</span>
-                 </div>
-              </div>
+                {/* AI Interaction Representation */}
+                <div className="relative z-10">
+                  <GlowCard 
+                    glowColor="blue"
+                    customSize={true}
+                    className="bg-black/40 p-6 rounded-2xl border border-white/10 backdrop-blur-md min-w-[200px]"
+                  >
+                    <div className="flex items-center gap-3 relative z-10">
+                        <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                        <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Neutral</span>
+                    </div>
+                  </GlowCard>
+                </div>
+
             </div>
 
             {/* Bottom Glow for the asset */}

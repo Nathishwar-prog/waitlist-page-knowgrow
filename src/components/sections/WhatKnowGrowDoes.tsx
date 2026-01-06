@@ -2,44 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import { Sparkles, Zap, Brain, Rocket } from "lucide-react";
-
-/**
- * GlowCard Component
- * Replicates the glassmorphism and glow effect from the original site.
- */
-const GlowCard = ({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div
-      className={`
-        rounded-2xl 
-        relative 
-        grid 
-        grid-rows-[1fr_auto] 
-        shadow-[0_1rem_2rem_-1rem_black] 
-        p-8 
-        gap-4 
-        backdrop-blur-[5px]
-        border border-white/5 
-        hover:border-white/20 
-        transition-all 
-        duration-500 
-        group
-        bg-transparent
-        ${className}
-      `}
-    >
-      {/* Background glow placeholder (active on hover via CSS/JS) */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl bg-gradient-to-br from-white/[0.03] to-transparent -z-10" />
-      {children}
-    </div>
-  );
-};
+import { GlowCard } from "@/components/ui/GlowCard";
 
 /**
  * VoicePoweredOrb Component
@@ -172,6 +135,7 @@ const WhatKnowGrowDoes = () => {
       subtitle: "Personalized Roadmaps & Content",
       description:
         "KnowGrow automatically generates your learning roadmap, course content, videos, documents, and cheat sheets—tailored to your level and goals.",
+      glowColor: "blue" as const
     },
     {
       icon: <Zap className="w-5 h-5 text-yellow-400" />,
@@ -179,6 +143,7 @@ const WhatKnowGrowDoes = () => {
       subtitle: "Always There to Help",
       description:
         "Get instant doubt clarification, concept explanations, and learning support anytime with your personal AI tutor.",
+      glowColor: "orange" as const
     },
     {
       icon: <Brain className="w-5 h-5 text-purple-400" />,
@@ -186,6 +151,7 @@ const WhatKnowGrowDoes = () => {
       subtitle: "Specialized AI for Every Need",
       description:
         "Dedicated AI assistants for quizzes, project guidance, practice tasks, and concept testing—all working together for you.",
+      glowColor: "purple" as const
     },
     {
       icon: <Rocket className="w-5 h-5 text-red-400" />,
@@ -193,6 +159,7 @@ const WhatKnowGrowDoes = () => {
       subtitle: "Learns How You Learn",
       description:
         "KnowGrow tracks your behavior and confidence level, then adjusts explanations and pace to make difficult concepts easier to understand.",
+      glowColor: "red" as const
     },
   ];
 
@@ -209,26 +176,33 @@ const WhatKnowGrowDoes = () => {
       {/* Feature Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20">
         {features.map((feature, index) => (
-          <GlowCard key={index} className="space-y-4">
-            {/* Icon Container */}
-            <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500">
-              {feature.icon}
-            </div>
+          <GlowCard 
+            key={index} 
+            glowColor={feature.glowColor}
+            customSize={true}
+            className="bg-white/[0.02] border-white/5 hover:border-white/20 transition-all duration-500"
+          >
+            <div className="space-y-4 relative z-10">
+              {/* Icon Container */}
+              <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500">
+                {feature.icon}
+              </div>
 
-            {/* Content Container */}
-            <div>
-              <h3 className="text-xl font-bold mb-1 text-white font-display">
-                {feature.title}
-              </h3>
-              <p className="text-sm font-medium text-white/40 mb-3 tracking-wide">
-                {feature.subtitle}
+              {/* Content Container */}
+              <div>
+                <h3 className="text-xl font-bold mb-1 text-white font-display">
+                  {feature.title}
+                </h3>
+                <p className="text-sm font-medium text-white/40 mb-3 tracking-wide">
+                  {feature.subtitle}
+                </p>
+              </div>
+
+              {/* Description */}
+              <p className="text-sm text-white/60 leading-relaxed font-body">
+                {feature.description}
               </p>
             </div>
-
-            {/* Description */}
-            <p className="text-sm text-white/60 leading-relaxed font-body">
-              {feature.description}
-            </p>
           </GlowCard>
         ))}
       </div>
