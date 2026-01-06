@@ -1,0 +1,19 @@
+"use client";
+
+import Hero from "@/components/sections/Hero";
+import FeatureVisual from "@/components/sections/FeatureVisual";
+import FeatureCards from "@/components/sections/FeatureCards";
+import PlatformCallout from "@/components/sections/PlatformCallout";
+import WaitlistForm from "@/components/sections/WaitlistForm";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-black overflow-x-hidden">
+      <Hero />
+      <FeatureVisual />
+      <FeatureCards />
+      <PlatformCallout />
+      <WaitlistForm />
+    </main>
+  );
+}
