@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { VoicePoweredOrb } from "@/components/ui/VoicePoweredOrb";
 
 /**
  * FeatureVisual Component
@@ -14,90 +15,7 @@ import { motion } from "framer-motion";
  * - Vertical gradient divider line.
  */
 export default function FeatureVisual() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  // Orb animation logic
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let time = 0;
-
-    const render = () => {
-      time += 0.01;
-      const { width, height } = canvas;
-      ctx.clearRect(0, 0, width, height);
-
-      const centerX = width / 2;
-      const centerY = height / 2;
-      const radius = 90;
-
-      // Glow pulse effect
-      const pulse = Math.sin(time * 2) * 5;
-      
-      // Outer Glow
-      const glowGradient = ctx.createRadialGradient(
-        centerX, centerY, radius * 0.8,
-        centerX, centerY, radius + 30 + pulse
-      );
-      glowGradient.addColorStop(0, "rgba(59, 130, 246, 0.2)");
-      glowGradient.addColorStop(1, "rgba(59, 130, 246, 0)");
-      
-      ctx.fillStyle = glowGradient;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius + 40, 0, Math.PI * 2);
-      ctx.fill();
-
-      // The Rotating Gradient Ring
-      ctx.save();
-      ctx.translate(centerX, centerY);
-      ctx.rotate(time * 0.5);
-      
-      const ringGradient = ctx.createSweepGradient ? 
-        // @ts-ignore - Some modern browsers support sweep gradient directly in certain contexts
-        // Fallback to multiple arcs if not supported
-        null : null;
-
-      // Manual sweep approximation with arcs for better compatibility
-      for (let i = 0; i < 360; i += 2) {
-        const angle = (i * Math.PI) / 180;
-        const nextAngle = ((i + 3) * Math.PI) / 180;
-        
-        ctx.beginPath();
-        const colorValue = (i + time * 100) % 360;
-        ctx.strokeStyle = `hsla(${colorValue}, 70%, 70%, 0.8)`;
-        ctx.lineWidth = 3;
-        ctx.arc(0, 0, radius, angle, nextAngle);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // Central core
-      const coreGradient = ctx.createRadialGradient(
-        centerX, centerY, 0,
-        centerX, centerY, radius * 0.9
-      );
-      coreGradient.addColorStop(0, "rgba(10, 10, 10, 0.9)");
-      coreGradient.addColorStop(1, "rgba(0, 0, 0, 1)");
-      
-      ctx.fillStyle = coreGradient;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, radius - 1, 0, Math.PI * 2);
-      ctx.fill();
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
+  const [isVoiceDetected, setIsVoiceDetected] = useState(false);
 
   return (
     <div className="relative space-y-12 mb-32 pt-20">
@@ -117,17 +35,23 @@ export default function FeatureVisual() {
       <div className="relative flex flex-col items-center justify-center w-full py-20 overflow-hidden">
         
         {/* Voice Powered Orb */}
-        <div className="relative w-64 h-64 mb-16 flex items-center justify-center">
+        <div className="relative w-96 h-96 mb-16 flex items-center justify-center">
           <div className="relative w-full h-full z-10">
-            <canvas 
-              ref={canvasRef} 
-              width={256} 
-              height={256} 
+            <VoicePoweredOrb 
+              enableVoiceControl={true}
+              voiceSensitivity={1.5}
+              onVoiceDetected={setIsVoiceDetected}
               className="w-full h-full"
             />
           </div>
-          {/* Static Background Blur */}
-          <div className="absolute inset-0 bg-blue-500/20 blur-[60px] rounded-full -z-10"></div>
+          {/* Static Background Glow */}
+          <motion.div 
+            animate={{ 
+              scale: isVoiceDetected ? 1.2 : 1,
+              opacity: isVoiceDetected ? 0.4 : 0.2 
+            }}
+            className="absolute inset-0 bg-blue-500/20 blur-[80px] rounded-full -z-10"
+          ></motion.div>
         </div>
 
         {/* Horizontal Wave Lines */}
@@ -138,12 +62,12 @@ export default function FeatureVisual() {
               className="absolute w-full h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent"
               initial={{ scaleX: 0.8, opacity: 0.2 }}
               animate={{ 
-                scaleX: [0.8, 1.1, 0.8],
-                opacity: [0.2, 0.5, 0.2],
-                y: (i - 4) * 4 // Slightly offset lines vertically
+                scaleX: isVoiceDetected ? [1, 1.3, 1] : [0.8, 1.1, 0.8],
+                opacity: isVoiceDetected ? [0.4, 0.8, 0.4] : [0.2, 0.5, 0.2],
+                y: (i - 4) * (isVoiceDetected ? 6 : 4) 
               }}
               transition={{
-                duration: 3 + i * 0.5,
+                duration: isVoiceDetected ? 1.5 + i * 0.2 : 3 + i * 0.5,
                 repeat: Infinity,
                 ease: "easeInOut",
                 delay: i * 0.1
