@@ -1,40 +1,16 @@
+'use client';
+
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
+import { SplineScene } from "@/components/ui/spline-scene";
+import { Spotlight } from "@/components/ui/spotlight";
+import { Card } from "@/components/ui/card";
 
 const Hero = () => {
   return (
     <section className="relative w-full overflow-hidden bg-black text-white pt-24 pb-40 lg:pt-32 lg:pb-52">
-      {/* Background Decorations */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* Spotlights */}
-        <div 
-          className="absolute top-0 left-0 w-[500px] h-[500px] opacity-60" 
-          style={{
-            background: 'radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.15), transparent 70%)'
-          }}
-        />
-        <div 
-          className="absolute top-0 right-0 w-[500px] h-[500px] opacity-60" 
-          style={{
-            background: 'radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.15), transparent 70%)'
-          }}
-        />
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] opacity-40" 
-          style={{
-            background: 'radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.2), transparent 70%)'
-          }}
-        />
-        
-        {/* Diagonal Accent Lines */}
-        <div 
-          className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-white/20 to-transparent transform -rotate-[15deg] origin-top"
-        />
-        <div 
-          className="absolute top-0 right-1/4 w-[1px] h-full bg-gradient-to-b from-white/20 to-transparent transform rotate-[15deg] origin-top"
-        />
-      </div>
-
+      <Spotlight className="from-blue-500/20 via-blue-400/10 to-transparent" size={400} />
+      
       <div className="container relative z-10 max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
@@ -62,31 +38,15 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Visual Placeholder */}
+          {/* Right Column: Interactive Robot Asset */}
           <div className="relative h-[400px] md:h-[600px] w-full flex items-center justify-center animate-in fade-in zoom-in duration-1000">
-            {/* Pulsing AI Orb / Robot Placeholder Visual */}
-            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full flex items-center justify-center">
-              {/* Main Glowing Orb */}
-              <div 
-                className="absolute inset-0 rounded-full border border-white/10 backdrop-blur-xl bg-gradient-to-br from-white/5 to-transparent shadow-[0_0_100px_rgba(59,130,246,0.3)]"
+            <Card className="w-full h-full bg-transparent border-none shadow-none relative overflow-hidden flex items-center justify-center">
+              <SplineScene 
+                scene="https://prod.spline.design/kZq6bUM7nHPLSMEp/scene.splinecode" 
+                className="w-full h-full"
               />
-              {/* Inner Pulsing Core */}
-              <div 
-                className="w-1/2 h-1/2 rounded-full bg-gradient-to-tr from-blue-500/40 via-purple-500/20 to-transparent animate-pulse-slow blur-xl"
-              />
-              {/* Geometric Floating Rings */}
-              <div className="absolute inset-0 border-[0.5px] border-white/20 rounded-full transform rotate-45 scale-110" />
-              <div className="absolute inset-0 border-[0.5px] border-white/10 rounded-full transform -rotate-12 scale-125" />
-              
-              {/* AI Interaction Representation */}
-              <div className="z-10 bg-black/40 p-6 rounded-2xl border border-white/10 backdrop-blur-md">
-                 <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                    <span className="text-sm font-medium tracking-widest uppercase opacity-40">AI Neutral</span>
-                 </div>
-              </div>
-            </div>
-
+            </Card>
+            
             {/* Bottom Glow for the asset */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-blue-500/10 blur-[120px] rounded-full pointer-events-none -z-10" />
           </div>
@@ -114,13 +74,6 @@ const Hero = () => {
         .btn-primary:hover {
           box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
           transform: translateY(-2px);
-        }
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 0.4; transform: scale(1); }
-          50% { opacity: 0.8; transform: scale(1.15); }
-        }
-        .animate-pulse-slow {
-          animation: pulse-slow 4s ease-in-out infinite;
         }
       `}</style>
     </section>
