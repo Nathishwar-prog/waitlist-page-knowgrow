@@ -157,7 +157,7 @@ const WaitlistForm = () => {
   };
 
   return (
-    <section ref={sectionRef} className="relative z-10 max-w-6xl mx-auto px-6 py-24 md:py-40">
+    <section id="waitlist" ref={sectionRef} className="relative z-10 max-w-6xl mx-auto px-6 py-24 md:py-40">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
         {/* Left Column - Content */}
         <div className="space-y-8">

@@ -29,8 +29,12 @@ const Hero = () => {
     },
   };
 
-  return (
-    <section className="relative w-full overflow-hidden bg-black text-white pt-24 pb-40 lg:pt-32 lg:pb-52">
+    const scrollToWaitlist = () => {
+      document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    return (
+      <section className="relative w-full overflow-hidden bg-black text-white pt-24 pb-40 lg:pt-32 lg:pb-52">
       <NeuralBackground />
       
       {/* Background Decorations */}
@@ -86,12 +90,12 @@ const Hero = () => {
               variants={itemVariants}
               className="flex justify-center lg:justify-start"
             >
-              <Magnetic>
-                <button className="btn-primary group">
-                  Join the waitlist
-                  <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </Magnetic>
+                <Magnetic>
+                  <button onClick={scrollToWaitlist} className="btn-primary group">
+                    Join the waitlist
+                    <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </Magnetic>
             </motion.div>
           </motion.div>
 
