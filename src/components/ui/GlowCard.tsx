@@ -89,7 +89,6 @@ const GlowCard: React.FC<GlowCardProps> = ({
       backgroundAttachment: 'fixed',
       border: 'var(--border-size) solid var(--backup-border)',
       position: 'relative' as const,
-      touchAction: 'none' as const,
     };
 
     // Add width and height if provided
@@ -177,12 +176,12 @@ const GlowCard: React.FC<GlowCardProps> = ({
           grid 
           grid-rows-[1fr_auto] 
           shadow-[0_1rem_2rem_-1rem_black] 
-          p-4 
-          gap-4 
-          backdrop-blur-[5px]
-          \${className}
-        `}
-      >
+            p-4 
+            gap-4 
+            backdrop-blur-[5px]
+            ${className}
+          `}
+        >
         <div ref={innerRef} data-glow></div>
         {children}
       </div>
