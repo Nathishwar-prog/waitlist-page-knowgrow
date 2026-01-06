@@ -24,13 +24,15 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  turbopack: {
-    rules: {
-      "*.{jsx,tsx}": {
-        loaders: [loaderPath]
-      }
+  turbopack: process.env.NODE_ENV === 'development'
+    ? {
+      rules: {
+        "*.{jsx,tsx}": {
+          loaders: [loaderPath],
+        },
+      },
     }
-  }
+    : undefined,
 } as NextConfig;
 
 export default nextConfig;
